@@ -103,6 +103,27 @@ h3 {
   line-height: 1.65;
 }
 
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  margin-top: 4px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  color: var(--accent-strong);
+  background: rgba(255, 255, 255, 0.56);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.github-link:hover,
+.github-link:focus-visible {
+  border-color: var(--accent);
+  background: #fff;
+  outline: none;
+}
+
 .status-card {
   padding: 18px;
   border: 1px solid var(--line);
