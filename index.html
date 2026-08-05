@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>裁员应对卡 MVP</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="裁员应对问诊工具">
+        <aside class="rail">
+          <div>
+            <p class="eyebrow">Get My Money</p>
+            <h1>裁员应对卡</h1>
+            <p class="intro">
+              用几个关键问题把局面梳理清楚：现在签不签、该争多少、今天先做什么。
+            </p>
+          </div>
+
+          <div class="status-card">
+            <span id="progressLabel">0 / 7</span>
+            <div class="progress-track" aria-hidden="true">
+              <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <p id="stageHint">先确认保护性红线和当前状态。</p>
+          </div>
+
+          <nav class="steps" id="stepsNav" aria-label="问题进度"></nav>
+        </aside>
+
+        <section class="panel">
+          <div class="notice">
+            首先我们要明确一点，<strong>被裁员</strong>不等于你能力或价值有问题。先把协议、金额和证据核对清楚，再决定下一步。需要注意，此应对卡用于整理情况、准备沟通和留痕，不构成法律意见。
+          </div>
+
+          <form id="wizardForm" class="question-form">
+            <div class="question-head">
+              <p id="questionKicker" class="kicker">第 1 题</p>
+              <h2 id="questionTitle"></h2>
+              <p id="questionHelp" class="help"></p>
+            </div>
+
+            <div id="questionBody" class="question-body"></div>
+
+            <div class="actions">
+              <button type="button" id="prevBtn" class="ghost">上一步</button>
+              <button type="button" id="nextBtn" class="primary">下一步</button>
+            </div>
+          </form>
+
+          <section id="result" class="result hidden" aria-live="polite"></section>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

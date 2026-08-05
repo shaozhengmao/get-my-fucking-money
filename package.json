@@ -1,0 +1,11 @@
+{
+  "name": "get-my-fucking-money",
+  "version": "0.1.0",
+  "description": "A layoff response card with a static web app and a Codex skill.",
+  "scripts": {
+    "test": "node test.mjs && node tests/v2-regression.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

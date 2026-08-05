@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" font-family="Inter, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfaf8"/>
+      <stop offset="1" stop-color="#eef7f4"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f6faf9"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#1f2933" flood-opacity="0.13"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="420" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#1f7a65"/>
+
+  <!-- Left: wordmark -->
+  <text x="72" y="118" font-size="15" font-weight="700" letter-spacing="3" fill="#1f7a65">LAYOFF RESPONSE CARD · 裁员应对卡</text>
+  <text x="68" y="190" font-size="58" font-weight="800" fill="#1f2933">Get My</text>
+  <text x="68" y="258" font-size="58" font-weight="800" fill="#1f7a65">Fucking Money</text>
+  <text x="72" y="312" font-size="20" fill="#687385">被裁员不等于你的问题。先把协议、金额和事实</text>
+  <text x="72" y="344" font-size="20" fill="#687385">摆到台面上，再决定要不要签。</text>
+
+  <!-- Right: app card mock -->
+  <g filter="url(#shadow)">
+    <rect x="724" y="58" width="484" height="304" rx="16" fill="url(#card)" stroke="#d9dee7"/>
+    <text x="752" y="100" font-size="12" font-weight="700" letter-spacing="2" fill="#1f7a65">GET MY MONEY</text>
+    <text x="752" y="134" font-size="26" font-weight="800" fill="#1f2933">裁员应对卡</text>
+
+    <!-- progress -->
+    <text x="752" y="166" font-size="13" font-weight="700" fill="#687385">当前进度</text>
+    <text x="1188" y="166" font-size="13" font-weight="700" fill="#1f7a65" text-anchor="end">3 / 7</text>
+    <rect x="752" y="176" width="436" height="10" rx="5" fill="#e5e1da"/>
+    <rect x="752" y="176" width="187" height="10" rx="5" fill="#1f7a65"/>
+
+    <!-- checklist item 1 (done) -->
+    <circle cx="766" cy="226" r="12" fill="#1f7a65"/>
+    <path d="M760 226 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="790" y="231" font-size="15" fill="#1f2933">确认当前状态：未签字</text>
+
+    <!-- checklist item 2 (done) -->
+    <circle cx="766" cy="266" r="12" fill="#1f7a65"/>
+    <path d="M760 266 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="790" y="271" font-size="15" fill="#1f2933">识别法定特别保护红线</text>
+
+    <!-- checklist item 3 (warning) -->
+    <circle cx="766" cy="306" r="12" fill="#b45309"/>
+    <path d="M766 300 l0 7" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M766 312 l0 0.6" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="790" y="311" font-size="15" fill="#1f2933">公司方案低于 N+1 参考</text>
+
+    <!-- warning chip -->
+    <rect x="980" y="294" width="172" height="26" rx="13" fill="#fffaf3" stroke="#e5b37e"/>
+    <text x="1066" y="311" font-size="12.5" font-weight="700" fill="#b45309" text-anchor="middle">需重点核对 ⚠</text>
+  </g>
+</svg>
