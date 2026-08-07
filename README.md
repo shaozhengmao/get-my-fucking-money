@@ -26,6 +26,7 @@
 - [用 Codex skill 对话](#用-codex-skill-对话)
 - [本地体验 Web](#本地体验-web)
 - [部署到 Vercel 和 Cloudflare Pages](#部署到-vercel-和-cloudflare-pages)
+- [自动部署到 Cloudflare](#自动部署到-cloudflare)
 - [边界很重要](#边界很重要)
 - [开发与验证](#开发与验证)
 - [维护契约](#维护契约)
@@ -187,6 +188,21 @@ Cloudflare 构建会生成 `_headers`，保留基础安全响应头。Cloudflare
 
 > [!NOTE]
 > `vercel.json` 只由 Vercel 使用；Cloudflare Pages 使用 `dist/_headers`。两个平台共享同一套网站代码，但各自生成适配的部署产物。
+
+---
+
+## 自动部署到 Cloudflare
+
+由于当前 Pages 项目是 Direct Upload，项目使用 GitHub Actions + Wrangler 自动发布。每次向 `main` push 后，Actions 会构建 `dist/` 并部署到 Cloudflare Pages。
+
+在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中添加：
+
+| Secret | 内容 |
+| --- | --- |
+| `CLOUDFLARE_API_TOKEN` | Cloudflare API Token，仅需 `Account → Cloudflare Pages → Edit` |
+| `CLOUDFLARE_ACCOUNT_ID` | `a0207e0488c32e6c9c04af966f68c5cc` |
+
+工作流文件：[`.github/workflows/cloudflare-pages.yml`](.github/workflows/cloudflare-pages.yml)。
 
 ---
 
