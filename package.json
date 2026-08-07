@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "description": "A layoff response card with a static web app and a Codex skill.",
   "scripts": {
-    "test": "node test.mjs && node tests/v2-regression.mjs"
+    "build": "node scripts/build-static.mjs",
+    "build:vercel": "DEPLOY_TARGET=vercel node scripts/build-static.mjs",
+    "build:cloudflare": "DEPLOY_TARGET=cloudflare node scripts/build-static.mjs",
+    "test": "node test.mjs && node tests/v2-regression.mjs && node tests/deployment-regression.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -25,7 +25,7 @@
 - [Web：7 个问题，先决定今天做什么](#web7-个问题先决定今天做什么)
 - [用 Codex skill 对话](#用-codex-skill-对话)
 - [本地体验 Web](#本地体验-web)
-- [部署到 Vercel](#部署到-vercel)
+- [部署到 Vercel 和 Cloudflare Pages](#部署到-vercel-和-cloudflare-pages)
 - [边界很重要](#边界很重要)
 - [开发与验证](#开发与验证)
 - [维护契约](#维护契约)
@@ -136,33 +136,57 @@ python3 -m http.server 8080
 
 ---
 
-## 部署到 Vercel
+## 部署到 Vercel 和 Cloudflare Pages
 
-这个项目是纯静态 Web，部署到 Vercel 时不需要后端、数据库或构建产物。
+这个项目是纯静态 Web，没有后端、数据库或第三方运行时依赖。部署时先构建出 `dist/`，其中只包含网页必需的 `index.html`、`app.js`、`styles.css` 和 `hero.svg`。
 
-从 GitHub 导入项目时使用这些设置：
+这样 `README.md`、`SKILL.md`、测试和设计文档不会随着静态站点对外发布。
+
+### Vercel
+
+从 GitHub 导入项目时使用：
 
 | 设置项 | 值 |
 | --- | --- |
 | Framework Preset | `Other` |
 | Root Directory | 项目根目录 |
-| Build Command | 留空 |
-| Output Directory | 留空 |
-| Install Command | 留空或使用默认值 |
+| Build Command | 使用仓库内的 `vercel.json` |
+| Output Directory | 使用仓库内的 `vercel.json` |
 
-也可以用 Vercel CLI：
+生产构建会自动运行：
 
 ```bash
-npx vercel
+npm run build:vercel
 ```
 
-如果要发布到生产环境：
+它会注入 Vercel Analytics。手动发布：
 
 ```bash
 npx vercel --prod
 ```
 
-`vercel.json` 只做静态站点配置：打开 clean URL，并加上基础安全响应头。页面入口仍然是根目录下的 [index.html](index.html)。
+### Cloudflare Pages
+
+从 GitHub 导入项目时使用：
+
+| 设置项 | 值 |
+| --- | --- |
+| Framework Preset | `None` |
+| Root Directory | 项目根目录 |
+| Build Command | `npm run build:cloudflare` |
+| Build output directory | `dist` |
+
+也可以用 Wrangler 手动发布：
+
+```bash
+npm run build:cloudflare
+npx wrangler pages deploy dist --project-name get-my-fucking-money
+```
+
+Cloudflare 构建会生成 `_headers`，保留基础安全响应头。Cloudflare Web Analytics 不写入项目源码：将自定义域名接入 Cloudflare 并在 Dashboard 开启自动注入即可。
+
+> [!NOTE]
+> `vercel.json` 只由 Vercel 使用；Cloudflare Pages 使用 `dist/_headers`。两个平台共享同一套网站代码，但各自生成适配的部署产物。
 
 ---
 
@@ -207,6 +231,7 @@ node tests/v2-regression.mjs
 ```text
 .
 ├── index.html / app.js / styles.css    # 静态 Web 应用
+├── scripts/build-static.mjs             # 生成 Vercel / Cloudflare 共享产物
 ├── SKILL.md                            # Codex 对话入口
 ├── docs/decision-contract.md           # 共享产品契约
 ├── tests/                              # skill 回归用例
