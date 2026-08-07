@@ -169,6 +169,8 @@ npx vercel --prod
 
 当前 Cloudflare Pages 使用原生 **Git Integration**：`main` 分支的每次 push 都会自动构建和发布；其他分支或 Pull Request 会生成预览部署。
 
+正式 Pages 项目名：`get-my-fucking-money`；生产分支：`main`。
+
 | 设置项 | 值 |
 | --- | --- |
 | Framework Preset | `None` |
